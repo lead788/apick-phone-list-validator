@@ -1,0 +1,90 @@
+{
+  "id": "apick-phone-list-validator",
+  "bin": "phone-list-validator",
+  "title": "전화번호 목록 검증기",
+  "description": "전화번호 목록의 형식·회선 유형(모바일·유선)·국가를 점검해 문자 발송 대상 목록을 정리합니다.",
+  "usage": "<파일.csv|값...>",
+  "input": {
+    "type": "csv",
+    "column": "전화번호",
+    "alias": [
+      "phone",
+      "휴대폰"
+    ],
+    "normalize": "phone"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/check_phone_valid",
+      "params": {
+        "number": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "국제번호",
+      "path": [
+        "국제번호"
+      ]
+    },
+    {
+      "name": "유효",
+      "path": [
+        "유효성"
+      ],
+      "fmt": "yn"
+    },
+    {
+      "name": "회선",
+      "path": [
+        "회선유형"
+      ]
+    },
+    {
+      "name": "모바일",
+      "path": [
+        "모바일여부"
+      ],
+      "fmt": "yn"
+    },
+    {
+      "name": "국가",
+      "path": [
+        "국가코드"
+      ]
+    },
+    {
+      "name": "통신사",
+      "path": [
+        "hlr.현재통신사"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "label": "유효하지 않음",
+      "when": [
+        {
+          "col": "유효",
+          "op": "eq",
+          "value": "N"
+        },
+        {
+          "col": "처리상태",
+          "op": "eq",
+          "value": "완료"
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "type": "count_by",
+      "col": "회선",
+      "title": "회선 유형"
+    }
+  ]
+}

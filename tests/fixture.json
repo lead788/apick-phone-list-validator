@@ -1,0 +1,46 @@
+{
+  "sampleKind": "csv",
+  "sampleFile": "sample.csv",
+  "column": "전화번호",
+  "sampleCsv": "전화번호,메모\r\n010-1234-5678,행1\r\n",
+  "sampleValues": [
+    "010-1234-5678"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/check_phone_valid": {
+      "국제번호": "+821012345678",
+      "유효성": true,
+      "회선유형": "mobile",
+      "모바일여부": true,
+      "국가코드": "KR",
+      "hlr": {
+        "현재통신사": "KT"
+      },
+      "cost": 40
+    }
+  },
+  "expect": {
+    "국제번호": "+821012345678",
+    "회선": "mobile"
+  },
+  "expectedRows": [
+    {
+      "입력값": "010-1234-5678",
+      "국제번호": "+821012345678",
+      "유효": "Y",
+      "회선": "mobile",
+      "모바일": "Y",
+      "국가": "KR",
+      "통신사": "KT",
+      "처리상태": "완료",
+      "플래그": ""
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/check_phone_valid"
+  ],
+  "expectedFirstParams": {
+    "number": "01012345678"
+  }
+}
